@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Omega Watch Collector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      min-height: 120px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d1a;
+      color: #e8e8f0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a3e, #2d2d5e);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #333;
+    }
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #d4af37;
+    }
+    header .badge {
+      margin-left: auto;
+      background: #d4af37;
+      color: #0d0d1a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    #status-bar {
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #aaa;
+      border-bottom: 1px solid #1f1f35;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #status-bar .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #555;
+      flex-shrink: 0;
+    }
+    #status-bar.on-product .dot { background: #2ecc71; }
+    #status-bar.on-product { color: #2ecc71; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #1f1f35;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.4; cursor: default; }
+
+    #btn-collect {
+      flex: 1;
+      background: #d4af37;
+      color: #0d0d1a;
+    }
+    #btn-rapport {
+      background: #2d2d5e;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+    }
+    #btn-export-csv {
+      background: #2d2d5e;
+      color: #7ecb8f;
+      border: 1px solid #7ecb8f;
+    }
+    #btn-clear {
+      background: #3a1a1a;
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+
+    #watch-list {
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    #watch-list:empty::after {
+      content: 'Aucune montre collectée.';
+      display: block;
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      padding: 24px;
+    }
+
+    .watch-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #1a1a2e;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .watch-item:hover { background: #1a1a2e; }
+
+    .watch-thumb {
+      width: 40px; height: 40px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #1f1f35;
+      flex-shrink: 0;
+    }
+    .watch-thumb-placeholder {
+      width: 40px; height: 40px;
+      border-radius: 6px;
+      background: #1f1f35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .watch-info { flex: 1; min-width: 0; }
+    .watch-ref {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d4af37;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .watch-name {
+      font-size: 11px;
+      color: #aaa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .watch-remove {
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 16px;
+      padding: 2px 6px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: color 0.2s;
+    }
+    .watch-remove:hover { color: #e74c3c; }
+
+    /* Queue bar */
+    #queue-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid #1f1f35;
+      background: #0d0d20;
+    }
+    #queue-text { font-size: 12px; color: #d4af37; display: block; margin-bottom: 6px; }
+    #queue-progress-wrap {
+      height: 4px; background: #1f1f35; border-radius: 2px; overflow: hidden;
+    }
+    #queue-progress {
+      height: 100%; background: #d4af37; border-radius: 2px;
+      width: 0%; transition: width 0.3s;
+    }
+
+    /* Scrollbar */
+    #watch-list::-webkit-scrollbar { width: 4px; }
+    #watch-list::-webkit-scrollbar-track { background: #0d0d1a; }
+    #watch-list::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Omega Watch Collector</h1>
+  <span class="badge" id="count">0</span>
+</header>
+
+<div id="status-bar">
+  <span class="dot"></span>
+  <span id="status-text">Chargement…</span>
+</div>
+
+<div class="actions">
+  <button id="btn-collect" disabled>Collecter cette montre</button>
+  <button id="btn-rapport" disabled>Rapport</button>
+  <button id="btn-export-csv" disabled>CSV</button>
+  <button id="btn-clear" disabled>Vider</button>
+</div>
+
+<div id="queue-bar" style="display:none">
+  <span id="queue-text"></span>
+  <div id="queue-progress-wrap"><div id="queue-progress"></div></div>
+</div>
+
+<div id="watch-list"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>

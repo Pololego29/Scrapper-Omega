@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<title>Omega Watch Collector — Rapport</title>
+<style>
+  :root {
+    --bg:      #0d0d1a;
+    --surface: #14142b;
+    --border:  #2a2a4a;
+    --gold:    #d4af37;
+    --cyan:    #5bc8d8;
+    --green:   #4caf7d;
+    --dim:     #555;
+    --text:    #e0e0f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; font-size: 14px; padding: 32px; }
+
+  h1 { color: var(--gold); font-size: 22px; margin-bottom: 4px; }
+  .subtitle { color: var(--dim); font-size: 13px; margin-bottom: 32px; }
+
+  h2 { color: var(--cyan); font-size: 15px; margin: 36px 0 12px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── Tableau de comparaison ── */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { border-collapse: collapse; min-width: 100%; }
+
+  #compare thead tr th { background: #1a1a3e; color: var(--cyan); padding: 12px 16px; white-space: nowrap; position: sticky; top: 0; }
+  #compare thead tr th.corner { background: #12122a; color: var(--gold); text-align: left; position: sticky; left: 0; z-index: 2; }
+  #compare thead tr th a { color: var(--gold); text-decoration: none; }
+  #compare thead tr th a:hover { text-decoration: underline; }
+
+  #compare tbody tr th {
+    background: var(--surface); color: var(--text);
+    font-weight: 500; text-align: left;
+    padding: 9px 16px; white-space: nowrap;
+    position: sticky; left: 0; z-index: 1;
+    border-right: 1px solid var(--border);
+  }
+  #compare tbody tr td { padding: 9px 16px; text-align: center; border-top: 1px solid var(--border); }
+  #compare tbody tr:hover td, #compare tbody tr:hover th { background: #1c1c38; }
+
+  #compare .meta th  { color: var(--dim); font-size: 12px; }
+  #compare .meta td  { color: var(--dim); font-size: 12px; }
+  #compare .num-row th { color: var(--cyan); }
+  #compare .num  { color: #fff; font-variant-numeric: tabular-nums; }
+  #compare .price { color: var(--green); font-weight: 600; }
+  #compare .empty { color: var(--dim); }
+
+  /* ── Stats ── */
+  #stats { border-collapse: collapse; width: auto; }
+  #stats th { background: #1a1a3e; color: var(--cyan); padding: 10px 20px; text-align: left; }
+  #stats td { padding: 9px 20px; border-top: 1px solid var(--border); }
+  #stats td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+
+  /* ── Filtre ── */
+  #filter { background: var(--surface); border: 1px solid var(--border); color: var(--text);
+             padding: 8px 14px; border-radius: 6px; font-size: 13px; width: 260px; margin-bottom: 12px; }
+  #filter:focus { outline: none; border-color: var(--gold); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Omega Watch Collector</h1>
+<p class="subtitle">omega_watches.csv &nbsp;·&nbsp; 1 montre collectée</p>
+
+<h2>Comparaison</h2>
+<input id="filter" type="text" placeholder="Filtrer les caractéristiques…" oninput="filterRows(this.value)"/>
+<div class="table-wrap">
+  
+        <table id="compare">
+          <thead>
+            <tr>
+              <th class="corner">Caractéristique</th>
+              <th><a href="https://www.omegawatches.com/fr-fr/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-41-mm-22022412102001" target="_blank">220.22.41.21.02.001</a></th>
+            </tr>
+          </thead>
+          <tbody><tr class="meta"><th>Collection</th><td>Seamaster</td></tr><tr class="meta"><th>Sous-collection</th><td>Aqua Terra 150M</td></tr><tr class="meta"><th>Prix</th><td class="price">8 800 €</td></tr><tr class="num-row"><th>Diamètre du boîtier</th><td class="num">41 mm</td></tr><tr class="num-row"><th>Entre-corne</th><td class="num">20 mm</td></tr><tr class="num-row"><th>Hauteur corne à corne</th><td class="num">47.9 mm</td></tr><tr class="num-row"><th>Poids total du produit (approx.)</th><td class="num">112 g</td></tr><tr class="num-row"><th>Référence</th><td class="num">220.22</td></tr><tr class="num-row"><th>Réserve de marche</th><td class="num">60 h</td></tr><tr class="num-row"><th>Épaisseur</th><td class="num">13.2 mm</td></tr><tr class="num-row"><th>Étanchéité</th><td class="num">15 bars</td></tr><tr class="text-row"><th>Boîtier</th><td>Acier ‑ or « Sedna™ »</td></tr><tr class="text-row"><th>Calibre</th><td>Omega 8900</td></tr><tr class="text-row"><th>Couleur du bracelet</th><td>Noir</td></tr><tr class="text-row"><th>Couleur du cadran</th><td>Argent</td></tr><tr class="text-row"><th>Dessous du bracelet</th><td>Caoutchouc</td></tr><tr class="text-row"><th>Dessus du bracelet</th><td>Caoutchouc</td></tr><tr class="text-row"><th>Matériau de la boucle</th><td>Acier inoxydable</td></tr><tr class="text-row"><th>Type de boucle</th><td>Boucle déployante</td></tr><tr class="text-row"><th>Type de bracelet</th><td>Bracelet caoutchouc</td></tr><tr class="text-row"><th>Type de mouvement</th><td>Remontage automatique</td></tr><tr class="text-row"><th>Verre</th><td>Verre saphir bombé résistant aux rayures, traité antireflet double face</td></tr></tbody>
+        </table>
+</div>
+
+<h2>Statistiques</h2>
+<div class="table-wrap">
+  
+        <table id="stats">
+          <thead>
+            <tr><th>Mesure</th><th>Unité</th><th>Min</th><th>Max</th><th>Moyenne</th></tr>
+          </thead>
+          <tbody><tr><td>Diamètre du boîtier</td><td>mm</td><td>41</td><td>41</td><td>41.00</td></tr><tr><td>Entre-corne</td><td>mm</td><td>20</td><td>20</td><td>20.00</td></tr><tr><td>Hauteur corne à corne</td><td>mm</td><td>47.9</td><td>47.9</td><td>47.90</td></tr><tr><td>Poids total du produit (approx.)</td><td>g</td><td>112</td><td>112</td><td>112.00</td></tr><tr><td>Référence</td><td></td><td>220.22</td><td>220.22</td><td>220.22</td></tr><tr><td>Réserve de marche</td><td>h</td><td>60</td><td>60</td><td>60.00</td></tr><tr><td>Épaisseur</td><td>mm</td><td>13.2</td><td>13.2</td><td>13.20</td></tr><tr><td>Étanchéité</td><td>bars</td><td>15</td><td>15</td><td>15.00</td></tr></tbody>
+        </table>
+</div>
+
+<script>
+function filterRows(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#compare tbody tr').forEach(tr => {
+    const label = tr.querySelector('th')?.textContent.toLowerCase() || '';
+    tr.classList.toggle('hidden', q !== '' && !label.includes(q));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Omega Watch Collector",
+  "version": "1.0",
+  "description": "Collecte les données techniques des montres Omega pendant votre navigation.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.omegawatches.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.omegawatches.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Omega Watch Collector"
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
